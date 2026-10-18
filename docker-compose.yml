@@ -1,14 +1,15 @@
-version: '3.8'
-
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile
+      target: deps
     ports:
       - "3000:3000"
     environment:
+      NODE_ENV: development
     volumes:
       - .:/app
       - /app/node_modules
-    command: ["npm", "run", "dev"]
+      - /app/.next
+    command: ["pnpm", "dev", "--hostname", "0.0.0.0"]

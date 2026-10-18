@@ -28,7 +28,7 @@ export const Primary: Story = {
   args: {
     primary: true,
     label: 'Button',
-    backgroundColor: "#489f00"
+    backgroundColor: '#489f00',
   },
 };
 

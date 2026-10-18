@@ -1,19 +1,12 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const withNextIntl = createNextIntlPlugin();
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  redirects: async () => {
-    return [
-      {
-        source: '/',
-        destination: '/pt-BR/',
-        permanent: true,
-      },
-    ];
-  },
+  output: process.platform === 'win32' ? undefined : 'standalone',
+  outputFileTracingRoot: process.cwd(),
 };
 
 export default withNextIntl(nextConfig);

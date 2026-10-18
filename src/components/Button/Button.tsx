@@ -3,8 +3,8 @@ type ButtonProps = {
   text: string;
 };
 
-function Button({ text }: ButtonProps) {
-  return <button>{text}</button>;
+function Button({ onClick, text }: ButtonProps) {
+  return <button onClick={onClick}>{text}</button>;
 }
 
 export default Button;
